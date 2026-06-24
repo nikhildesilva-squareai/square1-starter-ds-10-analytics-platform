@@ -1,0 +1,29 @@
+version: 2
+
+# TODO: add tests. Keys should be not_null + unique; the FK columns on orders
+# should pass a `relationships` test against the dims.
+models:
+  - name: stg_customers
+    description: "Cleaned customer dimension source (one row per customer)."
+    columns:
+      - name: customer_id
+        description: "Primary key."
+        # TODO: tests: [unique, not_null]
+
+  - name: stg_products
+    description: "Cleaned product dimension source (one row per product)."
+    columns:
+      - name: product_id
+        description: "Primary key."
+        # TODO: tests: [unique, not_null]
+
+  - name: stg_orders
+    description: "Cleaned order lines (missing quantity handled)."
+    columns:
+      - name: order_id
+        description: "Primary key."
+        # TODO: tests: [unique, not_null]
+      - name: customer_id
+        # TODO: not_null + relationships to ref('stg_customers').customer_id
+      - name: product_id
+        # TODO: not_null + relationships to ref('stg_products').product_id

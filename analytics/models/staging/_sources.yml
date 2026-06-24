@@ -1,0 +1,11 @@
+version: 2
+
+# The raw landing tables. Load the three CSVs into this schema first
+# (e.g. via `dbt seed`, COPY, or your loader), then reference them with source().
+sources:
+  - name: raw
+    schema: raw           # TODO: point at the schema where you loaded the CSVs
+    tables:
+      - name: raw_customers
+      - name: raw_products
+      - name: raw_orders

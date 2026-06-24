@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+data/*.csv
+.pytest_cache/
+
+# dbt
+analytics/target/
+analytics/dbt_packages/
+analytics/logs/
+profiles.yml
+*.duckdb
+
+# Square 1: keep dataset tracked; never commit the zip artifact
+!dataset/
+!dataset/**
+dataset.zip
